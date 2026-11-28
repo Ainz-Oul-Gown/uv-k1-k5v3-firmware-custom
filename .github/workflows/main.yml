@@ -11,20 +11,18 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Compile firmware
         run: |
           chmod +x compile-with-docker.sh
-          # Собираем версию Basic (она самая легкая для тестов)
           ./compile-with-docker.sh All
 
       - name: Upload firmware artifact
         uses: actions/upload-artifact@v4
         with:
           name: Russian-Firmware
-          # Скрипт обычно кладет результат в папку build/<Preset>
-          # Забираем все .bin и .packed.bin файлы
           path: |
-            build/All/*.bin
-            build/All/*.hex
+            build/*/*.bin
+            build/*/*.hex
+          if-no-files-found: error
